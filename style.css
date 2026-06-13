@@ -1,80 +1,64 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
 }
 
-body {
-    background: linear-gradient(135deg, #749eea, #5482d1);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+body{
+    background:rgb(73, 74, 94);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
 }
 
-.container {
-    background: white;
-    width: 400px;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+.container{
+    width:400px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
 }
 
-h1 {
-    text-align: center;
-    margin-bottom: 20px;
-    color: #333;
+h1{
+    text-align:center;
+    margin-bottom:15px;
 }
 
-.input-section {
-    display: flex;
-    gap: 10px;
+input,button{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
 }
 
-input {
-    flex: 1;
-    padding: 12px;
-    border: 2px solid #ddd;
-    border-radius: 8px;
-    outline: none;
+button{
+    background:#6c63ff;
+    color:white;
+    border:none;
+    cursor:pointer;
 }
 
-button {
-    padding: 12px 20px;
-    background: #667eea;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
+ul{
+    list-style:none;
+    margin-top:15px;
 }
 
-button:hover {
-    background: #5a67d8;
+li{
+    background:#eee;
+    padding:10px;
+    margin-bottom:10px;
+    border-radius:5px;
 }
 
-ul {
-    list-style: none;
-    margin-top: 20px;
+.completed{
+    text-decoration:line-through;
+    opacity:0.6;
 }
 
-li {
-    background: #f4f4f4;
-    padding: 12px;
-    margin-bottom: 10px;
-    border-radius: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.completed {
-    text-decoration: line-through;
-    color: gray;
-}
-
-.delete-btn {
-    background: red;
-    padding: 8px 12px;
-    border-radius: 6px;
+.actions button{
+    width:auto;
+    margin-right:5px;
+    padding:5px 10px;
 }

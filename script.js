@@ -1,38 +1,84 @@
-const addBtn = document.getElementById("addBtn");
-const taskInput = document.getElementById("taskInput");
-const taskList = document.getElementById("taskList");
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
-addBtn.addEventListener("click", addTask);
+function saveTasks(){
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
 
-function addTask() {
-    const taskText = taskInput.value.trim();
+function addTask(){
 
-    if (taskText === "") {
-        alert("Please enter a task");
+    const text = document.getElementById("taskInput").value;
+    const date = document.getElementById("taskDate").value;
+
+    if(text.trim() === ""){
+        alert("Enter a task");
         return;
     }
 
-    const li = document.createElement("li");
-
-    const span = document.createElement("span");
-    span.textContent = taskText;
-
-    span.addEventListener("click", function () {
-        span.classList.toggle("completed");
+    tasks.push({
+        text:text,
+        date:date,
+        completed:false
     });
 
-    const deleteBtn = document.createElement("button");
-    deleteBtn.textContent = "Delete";
-    deleteBtn.classList.add("delete-btn");
+    saveTasks();
+    displayTasks();
 
-    deleteBtn.addEventListener("click", function () {
-        li.remove();
-    });
-
-    li.appendChild(span);
-    li.appendChild(deleteBtn);
-
-    taskList.appendChild(li);
-
-    taskInput.value = "";
+    document.getElementById("taskInput").value="";
+    document.getElementById("taskDate").value="";
 }
+
+function displayTasks(){
+
+    const list = document.getElementById("taskList");
+    list.innerHTML="";
+
+    tasks.forEach((task,index)=>{
+
+        const li = document.createElement("li");
+
+        if(task.completed){
+            li.classList.add("completed");
+        }
+
+        li.innerHTML = `
+            <strong>${task.text}</strong><br>
+            ${task.date || "No Date"}<br><br>
+
+            <div class="actions">
+                <button onclick="completeTask(${index})">✔</button>
+                <button onclick="editTask(${index})">✏</button>
+                <button onclick="deleteTask(${index})">🗑</button>
+            </div>
+        `;
+
+        list.appendChild(li);
+    });
+}
+
+function completeTask(index){
+    tasks[index].completed = !tasks[index].completed;
+    saveTasks();
+    displayTasks();
+}
+
+function editTask(index){
+
+    let newTask = prompt(
+        "Edit Task",
+        tasks[index].text
+    );
+
+    if(newTask){
+        tasks[index].text = newTask;
+        saveTasks();
+        displayTasks();
+    }
+}
+
+function deleteTask(index){
+    tasks.splice(index,1);
+    saveTasks();
+    displayTasks();
+}
+
+displayTasks();
